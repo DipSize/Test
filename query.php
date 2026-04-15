@@ -30,14 +30,12 @@ add_action('rest_api_init', function () {
             return array_map(function ($post) use ($token) {
 
                 $title = get_the_title($post->ID);
-                $size  = get_field('size', $post->ID);
+                $size  = get_field('size', $post->ID); // пиздец че изменилось
                 $color = get_field('color', $post->ID);
                 $type  = get_field('type', $post->ID);
 
                 
                 $url = "https://api.telegram.org/bot$token/sendMessage?chat_id=1025481581&text=Категория: $type \nНазвание: $title\nРазмер: $size \nЦвет: $color \n ";
-
-                
                 wp_remote_get($url);
 
                 return [
